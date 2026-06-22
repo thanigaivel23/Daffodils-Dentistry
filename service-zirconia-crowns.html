@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zirconia Crowns | Daffodils Dentistry</title>
+<meta name="description" content="Durable, natural-looking zirconia crowns. Learn about the process, pricing, and benefits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-700:#1C5FBD;
+  --blue-600:#2F7FE0;
+  --blue-500:#4C97F0;
+  --blue-200:#BFDDFB;
+  --blue-100:#EAF3FE;
+  --blue-50:#F5FAFF;
+  --cyan-100:#E2F8F7;
+  --red-600:#D8453B;
+  --red-100:#FDEAE8;
+  --ink:#15212F;
+  --ink-soft:#5B6675;
+  --ink-faint:#8A93A1;
+  --line:#E6EAF0;
+  --white:#FFFFFF;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 20px 45px -28px rgba(21,33,47,.35);
+  --shadow-sm:0 10px 26px -16px rgba(21,33,47,.25);
+  --font-display:"Plus Jakarta Sans", "Inter", sans-serif;
+  --font-body:"Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --wrap:1180px;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; background:var(--white); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+h1,h2,h3,h4,p{ margin:0; }
+input,select,textarea{ font-family:inherit; }
+:focus-visible{ outline:2px solid var(--blue-600); outline-offset:3px; }
+.wrap{ max-width:var(--wrap); margin:0 auto; padding:0 28px; }
+
+/* ---------- typography helpers ---------- */
+.eyebrow{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--blue-700); background:var(--blue-100); padding:7px 16px; border-radius:999px;
+}
+.eyebrow.on-dark{ color:#fff; background:rgba(255,255,255,.16); }
+.highlight{ color:var(--blue-600); }
+.section{ padding:90px 0; }
+.section.tight{ padding:70px 0; }
+@media (max-width:720px){ .section{ padding:64px 0; } }
+.section-head{ max-width:640px; }
+.section-head h2{
+  font-family:var(--font-display); font-weight:700; color:var(--ink);
+  font-size:clamp(26px,3.2vw,36px); line-height:1.2; margin-top:14px;
+}
+.section-head p{ margin-top:14px; color:var(--ink-soft); font-size:16px; max-width:540px; }
+.section-head.centered{ margin:0 auto; text-align:center; }
+.section-head-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
+.link-arrow{ display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--blue-600); font-size:14.5px; white-space:nowrap; }
+.link-arrow:hover{ color:var(--blue-700); }
+.breadcrumb{ display:flex; gap:8px; align-items:center; font-size:13.5px; color:var(--ink-faint); margin-bottom:18px; }
+.breadcrumb a{ color:var(--ink-soft); }
+.breadcrumb a:hover{ color:var(--blue-600); }
+
+@media (prefers-reduced-motion:no-preference){
+  [data-reveal]{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  [data-reveal].is-visible{ opacity:1; transform:none; }
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-weight:600; font-size:14.5px; padding:13px 24px; border-radius:999px;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  white-space:nowrap;
+}
+.btn-primary{ background:var(--blue-600); color:#fff; box-shadow:0 14px 26px -12px rgba(47,127,224,.55); }
+.btn-primary:hover{ background:var(--blue-700); transform:translateY(-1px); }
+.btn-ghost{ border:1.5px solid var(--line); color:var(--ink); background:#fff; }
+.btn-ghost:hover{ border-color:var(--blue-600); color:var(--blue-600); }
+.btn-on-dark{ background:#fff; color:var(--blue-700); }
+.btn-on-dark:hover{ transform:translateY(-1px); box-shadow:0 14px 26px -14px rgba(0,0,0,.35); }
+.btn-ghost-on-dark{ border:1.5px solid rgba(255,255,255,.55); color:#fff; }
+.btn-ghost-on-dark:hover{ border-color:#fff; background:rgba(255,255,255,.1); }
+.btn-green{ background:#22B573; color:#fff; }
+.btn-green:hover{ background:#1B9760; }
+.btn-small{ padding:9px 17px; font-size:13.5px; }
+.btn-full{ width:100%; }
+
+/* ---------- emergency bar + header ---------- */
+.emergency-bar{ background:var(--red-600); color:#fff; }
+.emergency-row{ display:flex; align-items:center; justify-content:center; gap:8px; padding:9px 28px; font-size:13px; font-weight:600; text-align:center; flex-wrap:wrap; }
+.emergency-row a{ text-decoration:underline; }
+
+.site-header{ position:sticky; top:0; z-index:100; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+.header-row{ display:flex; align-items:center; justify-content:space-between; height:76px; gap:24px; }
+.brand{ display:flex; align-items:center; gap:9px; flex-shrink:0; }
+.brand-mark{ width:34px; height:34px; border-radius:10px; background:var(--blue-600); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.brand-name{ font-family:var(--font-display); font-weight:700; font-size:18px; color:var(--ink); }
+.brand-name em{ font-style:normal; color:var(--blue-600); font-weight:600; }
+.nav-links{ display:flex; align-items:center; gap:26px; }
+.nav-links a{ font-size:14px; font-weight:500; color:var(--ink-soft); position:relative; padding:6px 0; }
+.nav-links a:hover{ color:var(--ink); }
+.nav-links a.active{ color:var(--blue-600); font-weight:600; }
+.header-actions{ display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.nav-toggle{ display:none; width:38px; height:38px; border-radius:10px; align-items:center; justify-content:center; flex-direction:column; gap:5px; flex-shrink:0; }
+.nav-toggle span{ width:20px; height:2px; background:var(--ink); border-radius:2px; transition:transform .25s ease, opacity .25s ease; }
+.nav-toggle.is-active span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav-toggle.is-active span:nth-child(2){ opacity:0; }
+.nav-toggle.is-active span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+@media (max-width:980px){
+  .nav-links{
+    position:fixed; top:113px; left:0; right:0; background:#fff;
+    flex-direction:column; align-items:flex-start; gap:0; padding:6px 28px 16px;
+    border-bottom:1px solid var(--line); transform:translateY(-8px); opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease; max-height:70vh; overflow:auto;
+  }
+  .nav-links.is-open{ opacity:1; transform:none; pointer-events:auto; }
+  .nav-links a{ width:100%; padding:13px 0; border-bottom:1px solid var(--line); }
+  .header-actions .btn-ghost{ display:none; }
+  .nav-toggle{ display:flex; }
+}
+
+/* ---------- hero ---------- */
+.hero{ padding:64px 0 90px; display:grid; grid-template-columns:1.05fr .95fr; gap:54px; align-items:center; }
+.hero.centered{ grid-template-columns:1fr; text-align:center; max-width:760px; margin:0 auto; padding-bottom:46px; }
+.hero.centered .hero-ctas, .hero.centered .hero-trust-row{ justify-content:center; }
+.hero-copy .eyebrow{ margin-bottom:18px; }
+.hero-copy h1{ font-family:var(--font-display); font-weight:700; color:var(--ink); font-size:clamp(32px,4.6vw,52px); line-height:1.12; letter-spacing:-.01em; }
+.hero-copy p.lede{ margin-top:20px; font-size:17.5px; color:var(--ink-soft); max-width:480px; }
+.hero.centered p.lede{ margin-inline:auto; }
+.hero-ctas{ display:flex; align-items:center; gap:14px; margin-top:30px; flex-wrap:wrap; }
+.hero-trust-row{ display:flex; align-items:center; gap:12px; margin-top:26px; }
+.avatar-stack{ display:flex; }
+.avatar-chip{ width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--blue-200),var(--blue-500)); border:2px solid #fff; margin-left:-10px; }
+.avatar-chip:first-child{ margin-left:0; }
+.trust-text{ font-size:13.5px; color:var(--ink-soft); }
+.trust-text strong{ color:var(--ink); display:block; font-size:13.5px; }
+
+.hero-visual{ position:relative; }
+.hero-visual .ph-img{ border-radius:24px; box-shadow:var(--shadow); }
+.floating-card{
+  position:absolute; left:-26px; bottom:-22px; background:#fff; border-radius:14px;
+  box-shadow:var(--shadow-sm); padding:12px 18px; display:flex; align-items:center; gap:10px;
+  font-size:12.5px; font-weight:600; color:var(--ink);
+}
+.floating-card .icon-dot{ width:30px; height:30px; border-radius:50%; background:var(--blue-100); color:var(--blue-600); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.floating-card span.sub{ display:block; font-weight:400; color:var(--ink-faint); font-size:11px; }
+@media (max-width:980px){
+  .hero{ grid-template-columns:1fr; text-align:left; padding-top:46px; }
+  .hero-visual{ order:-1; max-width:420px; }
+  .floating-card{ left:14px; bottom:-18px; }
+}
+
+/* ---------- placeholder imagery ---------- */
+.ph-img{
+  border-radius:var(--radius); display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; color:rgba(255,255,255,.95); font-size:12.5px; font-weight:600; letter-spacing:.02em;
+  text-align:center; padding:14px; position:relative; overflow:hidden; width:100%;
+}
+.ph-img::after{ content:""; position:absolute; inset:0; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 10px, transparent 10px 20px); }
+.ph-img svg, .ph-img span{ position:relative; z-index:1; }
+.ph-img span{ max-width:170px; }
+.ph-img.tone-blue{ background:linear-gradient(135deg,var(--blue-500),var(--blue-700)); }
+.ph-img.tone-navy{ background:linear-gradient(135deg,#3A4B61,var(--ink)); }
+.ph-img.tone-red{ background:linear-gradient(135deg,#E9897F,var(--red-600)); }
+.ph-img.tone-cyan{ background:linear-gradient(135deg,#7FD7CE,#2C9C95); }
+
+/* ---------- feature / icon cards ---------- */
+.feature-grid{ margin-top:46px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.feature-grid.cols-2{ grid-template-columns:repeat(2,1fr); }
+.feature-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:28px 24px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.feature-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-sm); border-color:var(--blue-200); }
+.icon-badge{ width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+.icon-badge.tone-blue{ background:var(--blue-100); color:var(--blue-600); }
+.icon-badge.tone-cyan{ background:var(--cyan-100); color:#1E9E94; }
+.icon-badge.tone-red{ background:var(--red-100); color:var(--red-600); }
+.feature-card h3{ font-family:var(--font-display); font-size:18px; font-weight:700; color:var(--ink); }
+.feature-card p{ margin-top:8px; font-size:14.5px; color:var(--ink-soft); line-height:1.6; }
+@media (max-width:980px){ .feature-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .feature-grid, .feature-grid.cols-2{ grid-template-columns:1fr; } }
+
+/* ---------- mission / vision style cards ---------- */
+.dual-grid{ margin-top:46px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.tone-card{ border-radius:var(--radius); padding:34px; }
+.tone-card.bg-blue{ background:var(--blue-100); }
+.tone-card.bg-cyan{ background:var(--cyan-100); }
+.tone-card .icon-badge{ background:#fff; }
+.tone-card h3{ font-family:var(--font-display); font-size:21px; font-weight:700; color:var(--ink); margin-top:16px; }
+.tone-card p{ margin-top:12px; color:var(--ink-soft); font-size:15px; }
+.check-list{ margin-top:18px; display:flex; flex-direction:column; gap:9px; }
+.check-list li{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--ink); }
+.check-list li svg{ color:var(--blue-600); flex-shrink:0; }
+.chip-row{ display:flex; gap:12px; margin-top:20px; }
+.stat-chip{ background:rgba(255,255,255,.7); border-radius:12px; padding:14px 18px; flex:1; }
+.stat-chip strong{ display:block; font-family:var(--font-display); font-size:20px; color:#1E9E94; }
+.stat-chip span{ font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; }
+@media (max-width:880px){ .dual-grid{ grid-template-columns:1fr; } }
+
+/* ---------- stats band ---------- */
+.stats-band{ background:var(--blue-600); padding:50px 0; }
+.stats-band.light{ background:var(--blue-50); border:1px solid var(--line); border-radius:var(--radius); padding:36px; }
+.stats-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; text-align:center; }
+.stats-grid.cols-4{ grid-template-columns:repeat(4,1fr); }
+.stat-num{ font-family:var(--font-display); font-size:clamp(28px,3.2vw,38px); font-weight:700; color:#fff; }
+.stats-band.light .stat-num{ color:var(--blue-700); }
+.stat-label{ margin-top:6px; font-size:13.5px; color:rgba(255,255,255,.85); }
+.stats-band.light .stat-label{ color:var(--ink-soft); }
+@media (max-width:760px){ .stats-grid, .stats-grid.cols-4{ grid-template-columns:repeat(2,1fr); row-gap:30px; } }
+
+/* ---------- media cards (services / gallery before-after) ---------- */
+.media-grid{ margin-top:46px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.media-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:transform .25s ease, box-shadow .25s ease; display:flex; flex-direction:column; }
+.media-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-sm); }
+.media-thumb{ position:relative; }
+.media-thumb .ph-img{ border-radius:0; aspect-ratio:16/11; }
+.tag-pill{ position:absolute; top:12px; left:12px; background:rgba(255,255,255,.95); color:var(--blue-700); font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px; z-index:2; }
+.media-body{ padding:22px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.media-body h3{ font-family:var(--font-display); font-size:17.5px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:8px; }
+.media-body p{ font-size:14px; color:var(--ink-soft); line-height:1.55; flex:1; }
+.badge-row{ display:flex; gap:8px; flex-wrap:wrap; }
+.mini-badge{ font-size:11px; font-weight:600; color:var(--blue-700); background:var(--blue-100); padding:4px 10px; border-radius:999px; }
+.media-actions{ display:flex; gap:10px; margin-top:6px; }
+.media-actions .btn{ flex:1; padding:10px 14px; font-size:13.5px; }
+@media (max-width:980px){ .media-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:620px){ .media-grid{ grid-template-columns:1fr; } }
+
+/* ---------- filter pills ---------- */
+.filter-pills{ display:flex; gap:10px; flex-wrap:wrap; }
+.pill{ font-size:13.5px; font-weight:600; color:var(--ink-soft); background:#fff; border:1.5px solid var(--line); padding:9px 18px; border-radius:999px; transition:all .2s ease; }
+.pill:hover{ border-color:var(--blue-600); color:var(--blue-600); }
+.pill.active{ background:var(--blue-600); color:#fff; border-color:var(--blue-600); }
+
+/* ---------- testimonials ---------- */
+.testimonial-grid{ margin-top:46px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.testimonial-card{ background:var(--blue-50); border-radius:var(--radius); padding:28px; display:flex; flex-direction:column; gap:16px; }
+.stars{ display:flex; gap:3px; color:#F5A623; }
+.testimonial-card .quote{ font-size:15px; color:var(--ink); line-height:1.6; flex:1; }
+.person{ display:flex; align-items:center; gap:10px; }
+.person-avatar{ width:38px; height:38px; border-radius:50%; background:var(--blue-600); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0; }
+.person div{ display:flex; flex-direction:column; }
+.person strong{ font-size:13.5px; color:var(--ink); }
+.person span{ font-size:12px; color:var(--ink-faint); }
+@media (max-width:980px){ .testimonial-grid{ grid-template-columns:1fr; max-width:520px; margin-inline:auto; } }
+
+/* ---------- cta banner ---------- */
+.cta-banner{ padding:70px 0; }
+.cta-banner.tone-blue{ background:linear-gradient(135deg,var(--blue-600),var(--blue-700)); }
+.cta-banner.tone-red{ background:linear-gradient(135deg,#E2625A,var(--red-600)); }
+.cta-banner-inner{ text-align:center; max-width:680px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:14px; }
+.cta-banner-inner h2{ font-family:var(--font-display); font-weight:700; color:#fff; font-size:clamp(24px,3vw,34px); line-height:1.2; }
+.cta-banner-inner p{ color:rgba(255,255,255,.85); font-size:15.5px; }
+.cta-actions{ display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; justify-content:center; }
+.cta-note{ font-size:13px; color:rgba(255,255,255,.75); display:flex; align-items:center; gap:6px; margin-top:4px; }
+
+/* ---------- doctor / people cards ---------- */
+.people-grid{ margin-top:40px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.people-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:transform .25s ease, box-shadow .25s ease; }
+.people-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-sm); }
+.people-photo{ position:relative; }
+.people-photo .ph-img{ border-radius:0; aspect-ratio:4/3.4; }
+.rating-badge{ position:absolute; top:12px; right:12px; background:#fff; border-radius:999px; padding:5px 11px; font-size:12px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:4px; z-index:2; }
+.rating-badge svg{ color:#F5A623; }
+.people-body{ padding:22px; }
+.people-body h3{ font-family:var(--font-display); font-size:18px; font-weight:700; color:var(--ink); }
+.people-role{ display:inline-block; margin-top:6px; font-size:11.5px; font-weight:700; color:var(--blue-700); background:var(--blue-100); padding:4px 11px; border-radius:999px; }
+.people-quote{ margin-top:12px; font-size:13.5px; color:var(--ink-soft); line-height:1.55; font-style:italic; }
+.people-creds{ margin-top:14px; display:flex; flex-direction:column; gap:7px; }
+.people-creds li{ display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink-soft); }
+.people-creds li svg{ color:var(--blue-600); flex-shrink:0; }
+.people-body .btn{ margin-top:16px; width:100%; }
+@media (max-width:980px){ .people-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:620px){ .people-grid{ grid-template-columns:1fr; max-width:420px; margin-inline:auto; } }
+
+.search-row{ display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:36px; padding:18px 22px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); }
+.search-box{ flex:1; min-width:220px; display:flex; align-items:center; gap:10px; color:var(--ink-faint); border:1px solid var(--line); border-radius:999px; padding:10px 16px; }
+.search-box input{ border:none; outline:none; flex:1; font-size:14px; background:none; color:var(--ink); }
+
+/* ---------- gallery grid ---------- */
+.gallery-grid{ margin-top:36px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.gallery-grid .ph-img{ aspect-ratio:1/1; border-radius:var(--radius-sm); }
+@media (max-width:760px){ .gallery-grid{ grid-template-columns:repeat(2,1fr); } }
+
+/* ---------- contact / forms ---------- */
+.contact-grid{ margin-top:46px; display:grid; grid-template-columns:.85fr 1fr; gap:40px; align-items:start; }
+.contact-list{ display:flex; flex-direction:column; gap:14px; }
+.contact-item{ display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px; }
+.contact-item.tone-red{ background:var(--red-100); border-color:transparent; }
+.contact-item .icon-badge{ margin-bottom:0; flex-shrink:0; }
+.contact-item h4{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); font-weight:700; }
+.contact-item p{ margin-top:4px; font-size:15px; font-weight:700; color:var(--ink); }
+.contact-item span{ display:block; font-size:13px; color:var(--ink-soft); font-weight:400; margin-top:2px; }
+.contact-item.tone-red p, .contact-item.tone-red span{ color:var(--red-600); }
+.map-card{ position:relative; border-radius:var(--radius-sm); overflow:hidden; }
+.map-card .ph-img{ border-radius:0; aspect-ratio:16/10; }
+.map-overlay{ position:absolute; bottom:14px; left:14px; right:14px; background:rgba(255,255,255,.96); border-radius:12px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.map-overlay strong{ display:block; font-size:13.5px; color:var(--ink); }
+.map-overlay span{ font-size:11.5px; color:var(--ink-faint); }
+.hours-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius-sm); padding:20px; }
+.hours-card h4{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+.hours-table{ width:100%; border-collapse:collapse; font-size:14px; }
+.hours-table td{ padding:8px 0; border-bottom:1px solid var(--line); }
+.hours-table td:last-child{ text-align:right; color:var(--ink-soft); }
+.hours-table tr.emergency td{ color:var(--red-600); font-weight:600; }
+
+.form-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:32px; box-shadow:var(--shadow-sm); }
+.form-card .eyebrow{ margin-bottom:14px; }
+.form-card h3{ font-family:var(--font-display); font-size:21px; font-weight:700; color:var(--ink); }
+.form-card > p{ margin-top:8px; font-size:14px; color:var(--ink-soft); }
+.form-section-label{ display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--blue-700); margin:24px 0 14px; }
+.form-section-label:first-of-type{ margin-top:26px; }
+.form-row{ margin-bottom:14px; display:flex; flex-direction:column; gap:6px; }
+.form-row label{ font-size:13px; font-weight:600; color:var(--ink); }
+.form-row input, .form-row select, .form-row textarea{
+  font-size:14.5px; padding:11px 14px; border:1.5px solid var(--line); border-radius:10px;
+  background:var(--blue-50); color:var(--ink); resize:vertical; width:100%;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus{ border-color:var(--blue-600); background:#fff; }
+.form-row-split{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.consent-text{ font-size:12px; color:var(--ink-faint); text-align:center; margin-top:12px; }
+.form-success{ font-family:var(--font-display); font-size:18px; color:var(--blue-700); text-align:center; padding:40px 10px; }
+.trust-row{ display:flex; justify-content:center; gap:28px; margin-top:24px; flex-wrap:wrap; }
+.trust-row span{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--ink-soft); }
+.trust-row svg{ color:var(--blue-600); }
+@media (max-width:920px){ .contact-grid{ grid-template-columns:1fr; } .form-row-split{ grid-template-columns:1fr; } }
+
+/* ---------- accordion / FAQ ---------- */
+.accordion{ display:flex; flex-direction:column; gap:10px; }
+.accordion-item{ border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden; background:#fff; }
+.accordion-trigger{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; text-align:left; font-size:15px; font-weight:600; color:var(--ink); }
+.accordion-trigger svg{ flex-shrink:0; transition:transform .25s ease; color:var(--ink-faint); }
+.accordion-item.is-open .accordion-trigger svg{ transform:rotate(180deg); color:var(--blue-600); }
+.accordion-panel{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
+.accordion-panel-inner{ padding:0 20px 18px; font-size:14.5px; color:var(--ink-soft); line-height:1.6; }
+.faq-layout{ margin-top:40px; display:grid; grid-template-columns:.6fr 1fr; gap:32px; align-items:start; }
+.faq-tabs{ display:flex; flex-direction:column; gap:8px; }
+.faq-tab{ text-align:left; padding:13px 16px; border-radius:12px; font-size:14px; font-weight:600; color:var(--ink-soft); display:flex; align-items:center; gap:8px; }
+.faq-tab.active{ background:var(--blue-100); color:var(--blue-700); }
+.faq-tab:hover{ background:var(--blue-50); }
+.help-card{ margin-top:18px; background:var(--blue-50); border-radius:14px; padding:18px; }
+.help-card strong{ display:block; font-size:14px; color:var(--ink); margin-bottom:4px; }
+.help-card p{ font-size:13px; color:var(--ink-soft); margin-bottom:12px; }
+@media (max-width:880px){ .faq-layout{ grid-template-columns:1fr; } .faq-tabs{ flex-direction:row; flex-wrap:wrap; } }
+
+/* ---------- numbered steps ---------- */
+.steps{ margin-top:18px; display:flex; flex-direction:column; gap:22px; }
+.step{ display:flex; gap:16px; }
+.step-num{ width:36px; height:36px; border-radius:50%; background:var(--blue-600); color:#fff; font-family:var(--font-display); font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.step h4{ font-size:16px; font-weight:700; color:var(--ink); }
+.step p{ margin-top:4px; font-size:14px; color:var(--ink-soft); line-height:1.55; }
+
+/* ---------- before/after ---------- */
+.before-after{ display:flex; gap:10px; }
+.before-after .ph-img{ aspect-ratio:1/1; border-radius:var(--radius-sm); }
+.ba-caption{ margin-top:8px; font-size:12.5px; color:var(--ink-faint); font-style:italic; }
+
+/* ---------- two column generic ---------- */
+.two-col{ display:grid; grid-template-columns:1.6fr 1fr; gap:40px; align-items:start; }
+@media (max-width:920px){ .two-col{ grid-template-columns:1fr; } }
+.sticky-card{ position:sticky; top:96px; }
+.price-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow-sm); }
+.price-card .badge-row{ margin-bottom:10px; }
+.price-row{ display:flex; align-items:baseline; gap:8px; }
+.price-row .price{ font-family:var(--font-display); font-size:30px; font-weight:700; color:var(--ink); }
+.price-row .price-unit{ font-size:13.5px; color:var(--ink-faint); }
+.price-card h4{ font-size:13px; font-weight:700; color:var(--ink); margin:20px 0 12px; }
+.price-card .check-list li svg{ color:#22B573; }
+.price-card .btn{ width:100%; margin-top:8px; }
+.insurance-note{ display:flex; gap:10px; margin-top:18px; padding:14px; background:var(--blue-50); border-radius:12px; font-size:12.5px; color:var(--ink-soft); }
+.insurance-note svg{ color:var(--blue-600); flex-shrink:0; }
+.doc-mini{ display:flex; align-items:center; gap:10px; margin-top:18px; }
+.doc-mini .ph-img{ width:46px; height:46px; aspect-ratio:1/1; border-radius:10px; flex-shrink:0; padding:0; }
+.doc-mini .ph-img span{ display:none; }
+.doc-mini strong{ display:block; font-size:13px; color:var(--ink); }
+.doc-mini span.role{ font-size:11.5px; color:var(--ink-faint); }
+
+/* ---------- video cards ---------- */
+.video-grid{ margin-top:30px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.video-card{ position:relative; border-radius:var(--radius-sm); overflow:hidden; }
+.video-card .ph-img{ border-radius:0; aspect-ratio:4/3; }
+.video-play{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; }
+.video-tag{ position:absolute; bottom:10px; left:10px; color:#fff; font-size:13px; font-weight:700; }
+.video-tag span{ display:block; font-size:11px; font-weight:400; opacity:.85; }
+.video-time{ position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,.55); color:#fff; font-size:11px; padding:2px 7px; border-radius:6px; }
+@media (max-width:880px){ .video-grid{ grid-template-columns:1fr; max-width:380px; margin-inline:auto; } }
+
+/* ---------- collage (services page tech section) ---------- */
+.collage{ display:grid; grid-template-columns:1fr 1fr; gap:14px; position:relative; }
+.collage .ph-img{ aspect-ratio:1/1; border-radius:var(--radius-sm); }
+.collage-badge{ position:absolute; bottom:-16px; left:50%; transform:translateX(-50%); background:#fff; box-shadow:var(--shadow-sm); border-radius:12px; padding:10px 18px; font-size:13px; font-weight:700; color:var(--ink); white-space:nowrap; }
+.tech-list{ margin-top:20px; display:flex; flex-direction:column; gap:18px; }
+.tech-item{ display:flex; gap:14px; }
+.tech-item .icon-badge{ margin-bottom:0; flex-shrink:0; }
+.tech-item h4{ font-size:15.5px; font-weight:700; color:var(--ink); }
+.tech-item p{ margin-top:3px; font-size:13.5px; color:var(--ink-soft); }
+.callout-bar{ margin-top:30px; display:flex; align-items:center; justify-content:space-between; gap:20px; background:var(--blue-50); border-radius:var(--radius); padding:22px 26px; flex-wrap:wrap; }
+.callout-bar p{ font-size:14.5px; color:var(--ink); font-weight:600; }
+.callout-bar p span{ display:block; font-size:13px; font-weight:400; color:var(--ink-soft); margin-top:2px; }
+
+/* ---------- footer ---------- */
+.site-footer{ background:var(--ink); color:rgba(255,255,255,.72); padding:60px 0 26px; position:relative; }
+.footer-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr 1.2fr; gap:36px; }
+.footer-brand p{ margin-top:14px; font-size:13.5px; max-width:280px; color:rgba(255,255,255,.55); line-height:1.6; }
+.social-row{ display:flex; gap:10px; margin-top:18px; }
+.social-row a{ width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; }
+.social-row a:hover{ background:var(--blue-600); }
+.footer-col h5{ font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:16px; }
+.footer-col a, .footer-col span{ display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:11px; color:rgba(255,255,255,.78); }
+.footer-col a:hover{ color:#fff; }
+.footer-bottom{ margin-top:46px; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); display:flex; justify-content:space-between; font-size:12.5px; color:rgba(255,255,255,.45); flex-wrap:wrap; gap:10px; }
+.footer-legal{ display:flex; gap:18px; }
+.footer-legal a:hover{ color:#fff; }
+@media (max-width:880px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .footer-grid{ grid-template-columns:1fr; } }
+.chat-fab{ position:fixed; bottom:24px; right:24px; width:54px; height:54px; border-radius:50%; background:#22B573; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 28px -12px rgba(34,181,115,.6); z-index:90; }
+.chat-fab:hover{ transform:scale(1.06); }
+</style>
+</head>
+<body>
+<div class="emergency-bar">
+  <div class="wrap emergency-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/></svg> Dental Emergency? Call us immediately:
+    <a href="tel:+18003369876">+1 (800) DENTAL-SOS</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-3.3 0-5.6 2-5.8 4.7-.2 2.6 1 3.6 2 4.1-.8 1.1-1.1 2.8-.7 4.8.4 2 1.4 3.6 2.5 4.3.5.3.9.1 1-.2.2-.7.2-1.6.5-2.2.2-.5.4-.7.7-.7.3 0 .5.2.7.7.3.6.3 1.5.5 2.2.1.3.5.5 1 .2 1.1-.7 2.1-2.3 2.5-4.3.4-2 .1-3.7-.7-4.8 1-.5 2.2-1.5 2-4.1C17.6 6 15.3 4 12 4z"/></svg></span>
+      <span class="brand-name">Daffodils <em>Dentistry</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reviews-faq.html">Reviews & FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+15551234567" class="btn btn-ghost btn-small">Call Now</a>
+      <a href="contact.html" class="btn btn-primary btn-small">Book Appointment</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="wrap" style="padding-top:34px;">
+  <nav class="breadcrumb"><a href="index.html">Home</a> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> <a href="services.html">Services</a> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> <span>Zirconia Crowns</span></nav>
+</section>
+<section class="hero wrap" style="padding-top:6px;">
+  <div class="hero-copy">
+    <span class="eyebrow">Premium Restorative Dentistry</span>
+    <h1>Zirconia Crowns: <span class="highlight">Strength Meets Aesthetics</span></h1>
+    <p class="lede">Experience the ultimate in dental restoration. Zirconia crowns offer unparalleled durability and a natural, translucent appearance that blends perfectly with your existing smile.</p>
+    <div class="hero-ctas">
+      <a href="contact.html" class="btn btn-primary">Book This Treatment</a>
+      <a href="#pricing" class="btn btn-ghost">View Pricing</a>
+    </div>
+    <div class="trust-row" style="justify-content:flex-start; margin-top:24px;">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/></svg> 10-Year Warranty</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 2 Visits Procedure</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 11L6 3M15 11l3-8M9.5 3h5"/></svg> Certified Specialists</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="ph-img tone-navy" style="aspect-ratio:4/4.6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 18l1-9 5 4 2-6 2 6 5-4 1 9"/></svg><span>Zirconia crown mold on a dental tray</span></div>
+  </div>
+</section><section class="section wrap">
+  <div class="two-col">
+    <div><div>
+  <h2 style="font-family:var(--font-display); font-weight:700; font-size:clamp(24px,3vw,30px); color:var(--ink);">Why Choose Zirconia Crowns?</h2>
+  <p style="margin-top:10px; color:var(--ink-soft); font-size:15px;">Discover the benefits that make Zirconia the gold standard in modern restorative dentistry.</p>
+  <div class="feature-grid cols-2" style="margin-top:26px;">
+    <div class="feature-card" data-reveal><div class="icon-badge tone-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.5 5.5l2.5 2.5M16 16l2.5 2.5M18.5 5.5L16 8M8 16l-2.5 2.5"/></svg></div><h3>Natural Translucency</h3><p>Unlike traditional metal-ceramic crowns, Zirconia allows light to pass through similarly to natural enamel, avoiding the dark gum line.</p></div>
+    <div class="feature-card" data-reveal><div class="icon-badge tone-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/></svg></div><h3>Extreme Durability</h3><p>Zirconia is virtually indestructible. It can withstand the intense pressure of grinding and chewing without chipping or cracking.</p></div>
+    <div class="feature-card" data-reveal><div class="icon-badge tone-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9.5-9C1 8 2 5 5 4.5 7.5 4 10 5.5 12 8c2-2.5 4.5-4 7-3.5C22 5 23 8 21.5 11 19 15.6 12 20 12 20z"/></svg></div><h3>Biocompatibility</h3><p>The material is 100% metal-free, meaning it won't cause allergic reactions or sensitivity to hot/cold temperatures.</p></div>
+    <div class="feature-card" data-reveal><div class="icon-badge tone-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></div><h3>Conservative Preparation</h3><p>Because the material is so strong, it can be made thinner, requiring less of your natural tooth structure to be removed.</p></div>
+  </div>
+</div><div class="section tight">
+  <h2 style="font-family:var(--font-display); font-weight:700; font-size:clamp(24px,3vw,30px); color:var(--ink);">Your Smile Journey</h2>
+  <p style="margin-top:10px; color:var(--ink-soft); font-size:15px;">A streamlined, comfortable experience designed to get you back to smiling in just two appointments.</p>
+  <div class="steps">
+    <div class="step"><span class="step-num">1</span><div><h4>Consultation &amp; Digitization</h4><p>We begin with a detailed clinical exam and 3D digital scans. No messy impressions — just high-precision digital imaging to design your perfect crown.</p></div></div>
+    <div class="step"><span class="step-num">2</span><div><h4>Tooth Preparation</h4><p>We gently shape the tooth to receive the crown. A temporary crown is placed to protect the area while our master ceramists craft your permanent restoration.</p></div></div>
+    <div class="step"><span class="step-num">3</span><div><h4>Precision Crafting</h4><p>In our high-tech lab, your crown is milled from a solid block of medical-grade Zirconia and hand-finished for perfect shade matching and anatomy.</p></div></div>
+    <div class="step"><span class="step-num">4</span><div><h4>Final Bonding</h4><p>At your second visit, we bond the Zirconia crown into place. After checking your bite and fit, you leave with a permanent, beautiful smile.</p></div></div>
+  </div>
+</div><div class="section tight">
+  <h2 style="font-family:var(--font-display); font-weight:700; font-size:clamp(24px,3vw,30px); color:var(--ink);">Real Transformations</h2>
+  <p style="margin-top:10px; color:var(--ink-soft); font-size:15px;">Visual proof of the life-changing results our patients experience with Zirconia restorations.</p>
+  <div style="margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+    <div>
+      <div class="before-after"><div class="ph-img tone-navy" style="aspect-ratio:1/1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-3.3 0-5.6 2-5.8 4.7-.2 2.6 1 3.6 2 4.1-.8 1.1-1.1 2.8-.7 4.8.4 2 1.4 3.6 2.5 4.3.5.3.9.1 1-.2.2-.7.2-1.6.5-2.2.2-.5.4-.7.7-.7.3 0 .5.2.7.7.3.6.3 1.5.5 2.2.1.3.5.5 1 .2 1.1-.7 2.1-2.3 2.5-4.3.4-2 .1-3.7-.7-4.8 1-.5 2.2-1.5 2-4.1C17.6 6 15.3 4 12 4z"/></svg><span>Before: full upper arch with worn teeth</span></div><div class="ph-img tone-blue" style="aspect-ratio:1/1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.5 5.5l2.5 2.5M16 16l2.5 2.5M18.5 5.5L16 8M8 16l-2.5 2.5"/></svg><span>After: full upper arch with zirconia crowns</span></div></div>
+      <p class="ba-caption">"Full Arch Restoration (Upper)"</p>
+    </div>
+    <div>
+      <div class="before-after"><div class="ph-img tone-navy" style="aspect-ratio:1/1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-3.3 0-5.6 2-5.8 4.7-.2 2.6 1 3.6 2 4.1-.8 1.1-1.1 2.8-.7 4.8.4 2 1.4 3.6 2.5 4.3.5.3.9.1 1-.2.2-.7.2-1.6.5-2.2.2-.5.4-.7.7-.7.3 0 .5.2.7.7.3.6.3 1.5.5 2.2.1.3.5.5 1 .2 1.1-.7 2.1-2.3 2.5-4.3.4-2 .1-3.7-.7-4.8 1-.5 2.2-1.5 2-4.1C17.6 6 15.3 4 12 4z"/></svg><span>Before: single discolored front tooth</span></div><div class="ph-img tone-blue" style="aspect-ratio:1/1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.5 5.5l2.5 2.5M16 16l2.5 2.5M18.5 5.5L16 8M8 16l-2.5 2.5"/></svg><span>After: matched zirconia crown on front tooth</span></div></div>
+      <p class="ba-caption">"Single Tooth Anterior Match"</p>
+    </div>
+  </div>
+</div><div class="section tight">
+  <h2 style="font-family:var(--font-display); font-weight:700; font-size:clamp(24px,3vw,30px); color:var(--ink);">Frequently Asked Questions</h2>
+  <p style="margin-top:10px; color:var(--ink-soft); font-size:15px;">Everything you need to know about zirconia crowns and their long-term care.</p>
+  <div class="accordion" style="margin-top:24px;">
+    <div class="accordion-item is-open">
+      <button class="accordion-trigger">How long do zirconia crowns last? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="accordion-panel"><div class="accordion-panel-inner">With proper oral hygiene and regular dental check-ups, Zirconia crowns can easily last 15 to 20 years, or even a lifetime. They are significantly more durable than traditional porcelain-fused-to-metal crowns.</div></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger">Will the color change over time? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="accordion-panel"><div class="accordion-panel-inner">No. Zirconia is highly stain-resistant and keeps its shade for the life of the restoration, unlike some composite materials which can discolor.</div></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger">Does the procedure hurt? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="accordion-panel"><div class="accordion-panel-inner">The preparation is done under local anesthesia, so you shouldn't feel any pain during the visit. Mild sensitivity for a day or two afterward is normal and manageable with over-the-counter pain relief.</div></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger">Is zirconia better than E-Max? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="accordion-panel"><div class="accordion-panel-inner">Both are excellent. Zirconia generally wins on raw strength and is better for back teeth or heavy bites, while E-Max can offer a slight edge in translucency for very visible front teeth. We'll recommend the right fit during your consultation.</div></div>
+    </div>
+  </div>
+</div></div>
+    <div class="sticky-card" id="pricing">
+  <div class="price-card" data-reveal>
+    <div class="badge-row"><span class="mini-badge">Starting From</span><span class="mini-badge" style="background:var(--cyan-100); color:#1E9E94;">Best Value</span></div>
+    <div class="price-row"><span class="price">$1,200</span><span class="price-unit">/ tooth</span></div>
+    <h4>What's Included:</h4>
+    <ul class="check-list">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Digital 3D Smile Design</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Specialist Consultation</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> High-Grade Zirconia Material</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> 10-Year Clinical Warranty</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Sedation Dentistry Options</li>
+    </ul>
+    <a href="contact.html" class="btn btn-primary">Book Appointment</a>
+    <a href="contact.html" class="btn btn-ghost">Request a Call Back</a>
+    <div class="insurance-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/></svg> <span><strong>Insurance Friendly</strong><br>We accept most insurance providers and handle all the paperwork for you.</span></div>
+    <div class="doc-mini">
+      <div class="ph-img tone-blue" style="aspect-ratio:1/1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg><span>Dr. Sarah Mitchell</span></div>
+      <div><strong>Dr. Sarah Mitchell</strong><span class="role">Dental Restorative Specialist</span></div>
+    </div>
+  </div>
+</div>
+  </div>
+</section><section class="cta-banner tone-blue">
+  <div class="wrap cta-banner-inner" data-reveal>
+    <span class="eyebrow on-dark">Restorative Dentistry</span>
+    <h2>Ready to Restore Your Smile?</h2>
+    <p>Don't compromise on your health or confidence. Book a consultation today and see how Zirconia can transform your life.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-on-dark">Book Consultation Now</a>
+      <a href="doctors.html" class="btn btn-ghost-on-dark">Meet Our Experts</a>
+    </div>
+    
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-3.3 0-5.6 2-5.8 4.7-.2 2.6 1 3.6 2 4.1-.8 1.1-1.1 2.8-.7 4.8.4 2 1.4 3.6 2.5 4.3.5.3.9.1 1-.2.2-.7.2-1.6.5-2.2.2-.5.4-.7.7-.7.3 0 .5.2.7.7.3.6.3 1.5.5 2.2.1.3.5.5 1 .2 1.1-.7 2.1-2.3 2.5-4.3.4-2 .1-3.7-.7-4.8 1-.5 2.2-1.5 2-4.1C17.6 6 15.3 4 12 4z"/></svg></span>
+        <span class="brand-name">Daffodils <em>Dentistry</em></span>
+      </a>
+      <p>Premium dental care focusing on long-term oral health for families and professionals. Experience dentistry with a gentle touch.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="8" r="2.4"/><path d="M16.5 14.2c2.7.6 4.5 2.7 4.5 5.8"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.5 5.5l2.5 2.5M16 16l2.5 2.5M18.5 5.5L16 8M8 16l-2.5 2.5"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reviews-faq.html">Reviews &amp; FAQ</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="service-zirconia-crowns.html">Zirconia Crowns</a>
+      <a href="services.html">Root Canal Treatment</a>
+      <a href="services.html">Dental Implants</a>
+      <a href="services.html">Teeth Whitening</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg> 123 Healthcare Plaza, Medical District, NY 10001</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a12 12 0 005.5 5.5L15 13.5l5 2v3a2 2 0 01-2.2 2C10 20 4 14 3.5 6.2A2 2 0 015 4z"/></svg> +1 (555) 123-4567</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg> hello@daffodilsdentistry.com</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Mon&ndash;Sat: 9 AM&ndash;8 PM, Sun: Emergency Only</span>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 Daffodils Dentistry. All rights reserved.</span>
+    <span class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></span>
+  </div>
+  <a href="#" class="chat-fab" aria-label="Chat on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c0 4.4-4 8-9 8-1.3 0-2.6-.2-3.7-.6L3 21l1.7-4.2A8.4 8.4 0 013 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg></a>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Mobile nav toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('is-open');
+      navToggle.classList.toggle('is-active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        navToggle.classList.remove('is-active');
+      });
+    });
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealIO.observe(el));
+
+  // Stat count-up
+  const counters = document.querySelectorAll('[data-count-to]');
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      countIO.unobserve(entry.target);
+      const el = entry.target;
+      const target = parseFloat(el.dataset.countTo);
+      const suffix = el.dataset.suffix || '';
+      const duration = 900;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const value = Math.round(target * eased);
+        el.textContent = value.toLocaleString('en-US') + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(el => countIO.observe(el));
+
+  // Generic filter pills (gallery / doctors / services)
+  document.querySelectorAll('[data-filter-group]').forEach(group => {
+    const pills = group.querySelectorAll('.pill');
+    const scope = group.closest('section');
+    const items = scope ? scope.querySelectorAll('[data-category]') : [];
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+        items.forEach(item => {
+          const show = filter === 'all-photos' || filter === 'all' || item.dataset.category === filter;
+          item.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  });
+
+  // Doctor search
+  const docSearch = document.querySelector('.doctor-search');
+  if (docSearch) {
+    docSearch.addEventListener('input', () => {
+      const q = docSearch.value.trim().toLowerCase();
+      document.querySelectorAll('.people-card').forEach(card => {
+        const name = (card.dataset.name || '').toLowerCase();
+        card.style.display = name.includes(q) ? '' : 'none';
+      });
+    });
+  }
+
+  // Accordion
+  document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.accordion-item');
+      const panel = item.querySelector('.accordion-panel');
+      const isOpen = item.classList.contains('is-open');
+      item.parentElement.querySelectorAll('.accordion-item').forEach(other => {
+        other.classList.remove('is-open');
+        other.querySelector('.accordion-panel').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('is-open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+  document.querySelectorAll('.accordion-item.is-open .accordion-panel').forEach(panel => {
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+  });
+
+  // FAQ category tabs
+  document.querySelectorAll('.faq-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.faq-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      document.querySelectorAll('.faq-cat-group').forEach(group => {
+        group.style.display = (group.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  // Fake contact form submit
+  const form = document.querySelector('.visit-form');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const wrap = document.querySelector('.form-card');
+      wrap.innerHTML = '<p class="form-success">Thanks — your request is in. A care coordinator will call you back shortly to confirm your slot.</p>';
+    });
+  }
+});
+</script>
+</body>
+</html>
